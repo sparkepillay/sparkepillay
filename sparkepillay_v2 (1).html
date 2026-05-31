@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkePillay Collective — Digital & BPO Solutions, Cape Town</title>
+<meta name="description" content="Cape Town-based digital agency and BPO partner. Web design, development, brand identity and outsourced business services.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0C0F14;
+  --ink2:#141820;
+  --ink3:#1C2230;
+  --gold:#BFA050;
+  --gold2:#D4B568;
+  --gold-dim:rgba(191,160,80,0.15);
+  --white:#FFFFFF;
+  --off:#F2EEE6;
+  --muted:#7C8494;
+  --light:#B0B8C8;
+  --border:rgba(191,160,80,0.18);
+  --border2:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--off);overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;background:rgba(12,15,20,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border2)}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-mark{width:36px;height:36px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;color:var(--gold)}
+.nav-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--white);letter-spacing:0.01em}
+.nav-name span{color:var(--gold)}
+.nav-tabs{display:flex;height:66px;list-style:none;gap:0}
+.nav-tabs a{display:flex;align-items:center;height:100%;padding:0 1.1rem;font-size:0.78rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s}
+.nav-tabs a:hover,.nav-tabs a.active{color:var(--white);border-bottom-color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--ink);padding:0.5rem 1.3rem;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--gold2)}
+
+/* PAGE SYSTEM */
+.page{display:none;padding-top:66px}
+.page.active{display:block}
+
+/* ══════════ HOME ══════════ */
+
+/* HERO */
+.hero{position:relative;min-height:96vh;display:flex;align-items:center;padding:0 3rem;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    linear-gradient(to right, rgba(12,15,20,0.96) 42%, rgba(12,15,20,0.55) 75%, rgba(12,15,20,0.3) 100%),
+    linear-gradient(to bottom, transparent 60%, rgba(12,15,20,0.9) 100%),
+    url('https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=1800&q=85') right center/cover no-repeat;
+}
+.hero-content{position:relative;z-index:2;max-width:620px}
+.hero-kicker{display:flex;align-items:center;gap:0.7rem;margin-bottom:1.4rem}
+.hero-kicker-line{width:32px;height:1px;background:var(--gold)}
+.hero-kicker span{font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,5.2rem);font-weight:900;line-height:1.02;color:var(--white);margin-bottom:1.4rem;letter-spacing:-0.02em}
+h1.hero-title em{color:var(--gold);font-style:italic;display:block}
+.hero-sub{font-size:1rem;font-weight:300;color:rgba(242,238,230,0.65);line-height:1.8;max-width:460px;margin-bottom:2.2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-solid{background:var(--gold);color:var(--ink);padding:0.85rem 2rem;font-size:0.8rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;transition:background 0.2s;display:inline-block}
+.btn-solid:hover{background:var(--gold2)}
+.btn-line{color:var(--off);padding:0.85rem 2rem;border:1px solid rgba(242,238,230,0.2);font-size:0.8rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;transition:border-color 0.2s,color 0.2s;display:inline-block}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.hero-proof{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2.2rem;border-top:1px solid var(--border2);flex-wrap:wrap}
+.proof-val{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);line-height:1}
+.proof-label{font-size:0.68rem;font-weight:500;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.25rem}
+
+/* MARQUEE */
+.marquee{background:var(--gold);overflow:hidden;padding:0.6rem 0}
+.marquee-track{display:flex;white-space:nowrap;animation:scroll 20s linear infinite}
+.marquee-item{font-size:0.78rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);padding:0 2rem}
+.marquee-item::after{content:' · '}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:5.5rem 3rem}
+.section.dark{background:var(--ink2)}
+.section.darker{background:var(--ink)}
+.sec-kicker{font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:0.6rem;margin-bottom:0.7rem}
+.sec-kicker::before{content:'';width:20px;height:1px;background:var(--gold)}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:0.9rem;letter-spacing:-0.01em}
+.sec-sub{font-size:0.9rem;font-weight:300;color:var(--muted);line-height:1.8;max-width:520px}
+.sec-head-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+
+/* SERVICES GRID */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2)}
+.srv-card{background:var(--ink2);padding:2.2rem 2rem;transition:background 0.2s}
+.srv-card:hover{background:var(--ink3)}
+.srv-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:rgba(191,160,80,0.15);line-height:1;margin-bottom:1rem}
+.srv-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:0.6rem}
+.srv-text{font-size:0.83rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem}
+.srv-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);padding:0.2rem 0.6rem}
+
+/* PORTFOLIO */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.port-card{background:var(--ink3);border:1px solid var(--border2);overflow:hidden;transition:border-color 0.25s,transform 0.25s;cursor:pointer}
+.port-card:hover{border-color:rgba(191,160,80,0.3);transform:translateY(-3px)}
+.port-img{height:190px;overflow:hidden;background:#0a0c10;display:flex;align-items:center;justify-content:center;position:relative}
+.port-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;opacity:0.8}
+.port-card:hover .port-img img{transform:scale(1.05);opacity:1}
+.port-cat{position:absolute;top:0.75rem;left:0.75rem;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:0.25rem 0.65rem}
+.port-body{padding:1.2rem}
+.port-client{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.port-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.4rem}
+.port-desc{font-size:0.78rem;color:var(--muted);line-height:1.65}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);margin-top:2.5rem}
+.process-step{background:var(--ink2);padding:2rem 1.5rem;position:relative}
+.process-step::after{content:'→';position:absolute;right:-0.6rem;top:2rem;font-size:1.2rem;color:var(--gold);z-index:1}
+.process-step:last-child::after{display:none}
+.p-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:rgba(191,160,80,0.12);line-height:1;margin-bottom:1rem}
+.p-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.5rem}
+.p-text{font-size:0.78rem;color:var(--muted);line-height:1.7}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.team-card{background:var(--ink3);border:1px solid var(--border2);padding:2rem;transition:border-color 0.2s}
+.team-card:hover{border-color:var(--border)}
+.team-av{width:56px;height:56px;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:1.2rem}
+.team-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.2rem}
+.team-role{font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+.team-bio{font-size:0.82rem;color:var(--muted);line-height:1.7}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem}
+.rev-card{background:var(--ink3);border:1px solid var(--border2);padding:1.6rem;transition:border-color 0.2s}
+.rev-card:hover{border-color:rgba(191,160,80,0.2)}
+.rev-stars{color:var(--gold);font-size:0.78rem;letter-spacing:3px;margin-bottom:0.8rem}
+.rev-quote{font-size:0.875rem;color:rgba(242,238,230,0.7);line-height:1.75;font-style:italic;margin-bottom:1.2rem}
+.rev-author{display:flex;align-items:center;gap:0.75rem}
+.rev-av{width:32px;height:32px;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif;flex-shrink:0}
+.rev-name{font-size:0.78rem;font-weight:600;color:var(--white)}
+.rev-co{font-size:0.68rem;color:var(--muted);margin-top:0.1rem}
+.rating-row{display:flex;align-items:center;gap:1.5rem;margin-bottom:0.5rem}
+.rating-big{font-family:'Playfair Display',serif;font-size:4rem;font-weight:700;color:var(--white);line-height:1}
+.rating-stars{color:var(--gold);font-size:1.1rem;letter-spacing:2px}
+.rating-count{font-size:0.72rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.2rem}
+
+/* ══════════ SERVICES PAGE ══════════ */
+.services-page{padding:4rem 3rem}
+.services-hero-block{background:var(--ink2);border:1px solid var(--border2);padding:3rem;margin-bottom:2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.services-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.srv-detail-card{background:var(--ink2);border:1px solid var(--border2);padding:2rem;transition:border-color 0.2s}
+.srv-detail-card:hover{border-color:rgba(191,160,80,0.25)}
+.srv-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+.srv-d-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:0.5rem}
+.srv-d-text{font-size:0.82rem;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+.srv-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold)}
+.srv-price small{font-size:0.65rem;color:var(--muted);font-family:'Outfit',sans-serif;font-weight:400}
+
+/* ══════════ BPO PAGE ══════════ */
+.bpo-page{padding:4rem 3rem}
+.bpo-hero{background:var(--ink2);border:1px solid var(--border2);padding:3rem;margin-bottom:2rem;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.bpo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2rem}
+.bpo-card{background:var(--ink2);border:1px solid var(--border2);padding:1.8rem;transition:border-color 0.2s}
+.bpo-card:hover{border-color:rgba(191,160,80,0.25)}
+.bpo-icon{font-size:1.6rem;margin-bottom:0.8rem;display:block}
+.bpo-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.4rem}
+.bpo-text{font-size:0.8rem;color:var(--muted);line-height:1.7}
+
+/* ══════════ PORTFOLIO PAGE ══════════ */
+.portfolio-page{padding:4rem 3rem}
+.portfolio-filter{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.pf-btn{font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.45rem 1rem;border:1px solid var(--border2);color:var(--muted);background:transparent;cursor:pointer;transition:all 0.2s;font-family:'Outfit',sans-serif}
+.pf-btn.active,.pf-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.portfolio-full-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+
+/* ══════════ CONTACT PAGE ══════════ */
+.contact-page{padding:4rem 3rem}
+.contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+.contact-info-block{margin-bottom:1.8rem}
+.ci-label{font-size:0.65rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}
+.ci-val{font-size:0.95rem;color:var(--off)}
+.ci-val a{color:var(--gold);text-decoration:none}
+.contact-form-wrap{background:var(--ink2);border:1px solid var(--border2);padding:2rem}
+.cf-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;margin-bottom:0.85rem}
+.fg{display:flex;flex-direction:column;gap:0.35rem}
+.fg.full{grid-column:1/-1}
+.fl{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.fi{background:var(--ink);border:1px solid var(--border2);color:var(--off);padding:0.65rem 0.9rem;font-size:0.85rem;font-family:'Outfit',sans-serif;outline:none;transition:border-color 0.2s;width:100%}
+.fi:focus{border-color:var(--gold)}
+.fi::placeholder{color:#2a3040}
+select.fi{appearance:none;cursor:pointer}
+textarea.fi{resize:vertical;min-height:100px}
+.form-btn{background:var(--gold);color:var(--ink);border:none;padding:0.85rem 2.2rem;font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'Outfit',sans-serif;transition:background 0.2s;margin-top:0.5rem}
+.form-btn:hover{background:var(--gold2)}
+.form-success{display:none;margin-top:0.75rem;font-size:0.82rem;color:#6ecf8e;font-weight:500}
+
+/* DISCLAIMER */
+.disclaimer{background:var(--ink);border-top:1px solid var(--border2);padding:3rem}
+.disc-title{font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;margin-top:1.5rem}
+.disc-title:first-child{margin-top:0}
+.disc-text{font-size:0.72rem;color:rgba(124,132,148,0.6);line-height:1.8;max-width:900px}
+.lic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border2)}
+.lic-name{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.2rem}
+.lic-num{font-size:0.73rem;color:rgba(124,132,148,0.45)}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid var(--border2);padding:1.8rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white)}
+.footer-brand span{color:var(--gold)}
+.footer-copy{font-size:0.68rem;color:rgba(124,132,148,0.45)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:0.68rem;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.footer-links a:hover{color:var(--gold)}
+
+/* LINK STYLE */
+a.text-link{color:var(--gold);text-decoration:none;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid rgba(191,160,80,0.3);padding-bottom:1px;transition:border-color 0.2s}
+a.text-link:hover{border-color:var(--gold)}
+
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-tabs{display:none}
+  .hero{padding:0 1.5rem}
+  .section,.services-page,.bpo-page,.portfolio-page,.contact-page,.bpo-page,.disclaimer{padding:3.5rem 1.5rem}
+  .services-grid,.portfolio-grid,.portfolio-full-grid,.team-grid,.reviews-grid,.bpo-grid,.services-detail-grid,.process-grid{grid-template-columns:1fr}
+  .services-hero-block,.bpo-hero,.contact-layout,.form-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand" onclick="showPage('home',this);return false">
+    <div class="nav-mark">SP</div>
+    <div class="nav-name">Sparke<span>Pillay</span></div>
+  </a>
+  <ul class="nav-tabs">
+    <li><a href="#" class="active" onclick="showPage('home',this);return false">Home</a></li>
+    <li><a href="#" onclick="showPage('services',this);return false">Services</a></li>
+    <li><a href="#" onclick="showPage('bpo',this);return false">BPO</a></li>
+    <li><a href="#" onclick="showPage('portfolio',this);return false">Portfolio</a></li>
+    <li><a href="#" onclick="showPage('about',this);return false">About</a></li>
+    <li><a href="#" onclick="showPage('contact',this);return false">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="showPage('contact',document.querySelector('.nav-tabs li:last-child a'));return false">Get a Quote</a>
+</nav>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-kicker"><div class="hero-kicker-line"></div><span>Cape Town — South Africa</span></div>
+      <h1 class="hero-title">Digital Work.<em>Done Properly.</em></h1>
+      <p class="hero-sub">SparkePillay Collective is a Cape Town-based agency delivering web design, development, brand identity and outsourced business services to clients who care about quality.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-solid" onclick="showPage('services',document.querySelector('.nav-tabs li:nth-child(2) a'));return false">Our Services</a>
+        <a href="#" class="btn-line" onclick="showPage('portfolio',document.querySelector('.nav-tabs li:nth-child(4) a'));return false">View Our Work</a>
+      </div>
+      <div class="hero-proof">
+        <div><div class="proof-val">40+</div><div class="proof-label">Projects Delivered</div></div>
+        <div><div class="proof-val">5.0★</div><div class="proof-label">Client Rating</div></div>
+        <div><div class="proof-val">2</div><div class="proof-label">Founders</div></div>
+        <div><div class="proof-val">24h</div><div class="proof-label">Response Time</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">Web Design</span>
+      <span class="marquee-item">Brand Identity</span>
+      <span class="marquee-item">BPO Services</span>
+      <span class="marquee-item">App Development</span>
+      <span class="marquee-item">Digital Marketing</span>
+      <span class="marquee-item">Virtual Assistants</span>
+      <span class="marquee-item">Cape Town</span>
+      <span class="marquee-item">Web Design</span>
+      <span class="marquee-item">Brand Identity</span>
+      <span class="marquee-item">BPO Services</span>
+      <span class="marquee-item">App Development</span>
+      <span class="marquee-item">Digital Marketing</span>
+      <span class="marquee-item">Virtual Assistants</span>
+      <span class="marquee-item">Cape Town</span>
+    </div>
+  </div>
+
+  <!-- Services overview -->
+  <section class="section dark">
+    <div class="sec-head-row">
+      <div>
+        <div class="sec-kicker">What We Do</div>
+        <div class="sec-title">Our Core Services</div>
+      </div>
+      <a href="#" class="text-link" onclick="showPage('services',document.querySelector('.nav-tabs li:nth-child(2) a'));return false">All Services &rarr;</a>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card">
+        <div class="srv-num">01</div>
+        <div class="srv-title">Website Design & Development</div>
+        <div class="srv-text">Custom-built websites that load fast, look sharp, and turn visitors into customers. No templates, no shortcuts.</div>
+        <div class="srv-tags"><span class="tag">HTML/CSS</span><span class="tag">WordPress</span><span class="tag">Webflow</span></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-num">02</div>
+        <div class="srv-title">App & Software Development</div>
+        <div class="srv-text">Web applications, mobile apps, and custom software built around how your business actually works.</div>
+        <div class="srv-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">APIs</span></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-num">03</div>
+        <div class="srv-title">Brand & Visual Identity</div>
+        <div class="srv-text">Logos, colour systems, typography, and brand guidelines that make your business instantly recognisable.</div>
+        <div class="srv-tags"><span class="tag">Logo</span><span class="tag">UI/UX</span><span class="tag">Guidelines</span></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-num">04</div>
+        <div class="srv-title">BPO &amp; Outsourcing</div>
+        <div class="srv-text">Virtual assistants, customer support, data entry, and admin operations — handled with the same care we give our own work.</div>
+        <div class="srv-tags"><span class="tag">VA Services</span><span class="tag">Support</span><span class="tag">Data Entry</span></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-num">05</div>
+        <div class="srv-title">Digital Marketing</div>
+        <div class="srv-text">SEO, content strategy, and social media management that drives real traffic and measurable growth.</div>
+        <div class="srv-tags"><span class="tag">SEO</span><span class="tag">Social</span><span class="tag">Content</span></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-num">06</div>
+        <div class="srv-title">Ongoing Maintenance</div>
+        <div class="srv-text">Monthly support, updates, security and performance monitoring so your site never becomes a liability.</div>
+        <div class="srv-tags"><span class="tag">Hosting</span><span class="tag">Security</span><span class="tag">Updates</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio preview -->
+  <section class="section darker">
+    <div class="sec-head-row">
+      <div>
+        <div class="sec-kicker">Recent Work</div>
+        <div class="sec-title">Selected Projects</div>
+      </div>
+      <a href="#" class="text-link" onclick="showPage('portfolio',document.querySelector('.nav-tabs li:nth-child(4) a'));return false">Full Portfolio &rarr;</a>
+    </div>
+    <div class="portfolio-grid">
+      <div class="port-card">
+        <div class="port-img">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=75" alt="Restaurant website" loading="lazy">
+          <div class="port-cat">Web Design</div>
+        </div>
+        <div class="port-body">
+          <div class="port-client">Hospitality</div>
+          <div class="port-name">Naledi's Kitchen</div>
+          <div class="port-desc">Full website redesign and online booking integration for a Cape Town restaurant. Bookings up 60% in month one.</div>
+        </div>
+      </div>
+      <div class="port-card">
+        <div class="port-img">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=75" alt="Corporate website" loading="lazy">
+          <div class="port-cat">Brand + Web</div>
+        </div>
+        <div class="port-body">
+          <div class="port-client">Logistics</div>
+          <div class="port-name">Cape Logistics Co.</div>
+          <div class="port-desc">Full rebrand from logo through to a new corporate website with customer portal and live tracking integration.</div>
+        </div>
+      </div>
+      <div class="port-card">
+        <div class="port-img">
+          <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&q=75" alt="BPO services" loading="lazy">
+          <div class="port-cat">BPO</div>
+        </div>
+        <div class="port-body">
+          <div class="port-client">Tech Startup</div>
+          <div class="port-name">BrightPath Solutions</div>
+          <div class="port-desc">End-to-end customer support outsourcing across email, chat and phone for a growing Cape Town SaaS company.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section dark">
+    <div class="sec-kicker">Client Feedback</div>
+    <div class="sec-title" style="margin-bottom:0.3rem">What Our Clients Say</div>
+    <div class="rating-row" style="margin:1.2rem 0 0">
+      <div class="rating-big">5.0</div>
+      <div><div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="rating-count">All Google Reviews</div></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-card">
+        <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="rev-quote">"They delivered a stunning site in record time. Our online bookings increased dramatically within the first month. Couldn't recommend them more highly."</div>
+        <div class="rev-author"><div class="rev-av">NM</div><div><div class="rev-name">Naledi M.</div><div class="rev-co">Owner, Naledi's Kitchen</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="rev-quote">"Professional, fast, and genuinely invested in our success. They redesigned our entire brand and web presence — we couldn't be happier with the results."</div>
+        <div class="rev-author"><div class="rev-av">JV</div><div><div class="rev-name">James V.</div><div class="rev-co">Director, Cape Logistics Co.</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="rev-quote">"We outsourced our customer support to the Collective and it was the best decision we made. Seamless, reliable, and always one step ahead."</div>
+        <div class="rev-author"><div class="rev-av">AC</div><div><div class="rev-name">Amara C.</div><div class="rev-co">CEO, BrightPath Solutions</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <div class="disc-title">General Disclaimer</div>
+    <div class="disc-text">SparkePillay Collective (Pty) Ltd provides digital services on a project and retainer basis. All project quotes, timelines and deliverables are confirmed in writing prior to commencement. Pricing displayed on this website is indicative and subject to scope confirmation. SparkePillay Collective complies with the Consumer Protection Act No. 68 of 2008 and the Protection of Personal Information Act (POPIA) No. 4 of 2013. Client data is never shared with third parties without explicit consent.</div>
+    <div class="disc-title">Intellectual Property</div>
+    <div class="disc-text">All work produced by SparkePillay Collective remains the intellectual property of the client upon full payment of the agreed project fee. SparkePillay Collective reserves the right to display completed work in its portfolio unless a non-disclosure agreement is in place. All third-party assets used in projects are properly licensed.</div>
+    <div class="disc-title">Registrations</div>
+    <div class="lic-grid">
+      <div><div class="lic-name">Company Registration</div><div class="lic-num">2024/XXXXXX/07</div></div>
+      <div><div class="lic-name">VAT Registration</div><div class="lic-num">Pending</div></div>
+      <div><div class="lic-name">POPIA Compliance</div><div class="lic-num">Registered 2024</div></div>
+      <div><div class="lic-name">BBBEE Status</div><div class="lic-num">Level 1 — EME</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Sparke<span>Pillay</span> Collective</div>
+    <div class="footer-copy">&copy; 2026 SparkePillay Collective (Pty) Ltd. Cape Town, South Africa.</div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('services',document.querySelector('.nav-tabs li:nth-child(2) a'));return false">Services</a>
+      <a href="#" onclick="showPage('portfolio',document.querySelector('.nav-tabs li:nth-child(4) a'));return false">Work</a>
+      <a href="#" onclick="showPage('contact',document.querySelector('.nav-tabs li:last-child a'));return false">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════ SERVICES ══════════════════ -->
+<div id="page-services" class="page">
+  <div class="services-page">
+    <div class="services-hero-block">
+      <div>
+        <div class="sec-kicker">What We Offer</div>
+        <div class="sec-title">Services Built Around Your Business</div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;margin-top:0.8rem">We don't sell packages off a shelf. Every engagement starts with a conversation about what you actually need — then we build accordingly.</p>
+      </div>
+      <div>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.9;margin-bottom:1.2rem">Based in Cape Town, we work with clients across South Africa and internationally. Whether you need a single landing page or a full outsourced operations team, we have the capacity and the experience.</p>
+        <a href="#" class="btn-solid" onclick="showPage('contact',document.querySelector('.nav-tabs li:last-child a'));return false">Discuss Your Project</a>
+      </div>
+    </div>
+
+    <div class="services-detail-grid">
+      <div class="srv-detail-card">
+        <span class="srv-icon">🖥️</span>
+        <div class="srv-d-title">Website Design & Development</div>
+        <div class="srv-d-text">Hand-coded, custom-designed websites built for speed, SEO, and conversion. We don't use generic templates — every site is built specifically for you. Includes responsive design, contact forms, CMS integration, and launch support.</div>
+        <div class="srv-tags" style="margin-bottom:1rem"><span class="tag">HTML/CSS/JS</span><span class="tag">WordPress</span><span class="tag">Webflow</span><span class="tag">React</span></div>
+        <div class="srv-price">From R4,500 <small>/ project</small></div>
+      </div>
+      <div class="srv-detail-card">
+        <span class="srv-icon">📱</span>
+        <div class="srv-d-title">App & Software Development</div>
+        <div class="srv-d-text">Web apps, mobile applications, internal tools, and API integrations. We scope carefully, build cleanly, and hand over documentation so you're never dependent on us to make basic changes.</div>
+        <div class="srv-tags" style="margin-bottom:1rem"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">Mobile</span></div>
+        <div class="srv-price">From R12,000 <small>/ project</small></div>
+      </div>
+      <div class="srv-detail-card">
+        <span class="srv-icon">✦</span>
+        <div class="srv-d-title">Brand & Visual Identity</div>
+        <div class="srv-d-text">Logo design, colour palette, typography, and a full brand guidelines document. We create visual systems that work across print, digital, and social — built to last, not to trend.</div>
+        <div class="srv-tags" style="margin-bottom:1rem"><span class="tag">Logo Design</span><span class="tag">Guidelines</span><span class="tag">UI/UX</span></div>
+        <div class="srv-price">From R2,800 <small>/ project</small></div>
+      </div>
+      <div class="srv-detail-card">
+        <span class="srv-icon">📊</span>
+        <div class="srv-d-title">Digital Marketing</div>
+        <div class="srv-d-text">SEO audits and implementation, content strategy, Google Business optimisation, and social media management. We focus on channels that actually move the needle for your type of business.</div>
+        <div class="srv-tags" style="margin-bottom:1rem"><span class="tag">SEO</span><span class="tag">Google</span><span class="tag">Social Media</span></div>
+        <div class="srv-price">From R3,500 <small>/ month</small></div>
+      </div>
+      <div class="srv-detail-card">
+        <span class="srv-icon">🛠️</span>
+        <div class="srv-d-title">Website Maintenance & Support</div>
+        <div class="srv-d-text">Monthly retainer covering updates, security patches, backups, performance checks, and minor content changes. Peace of mind that your site is always in good health.</div>
+        <div class="srv-tags" style="margin-bottom:1rem"><span class="tag">Hosting</span><span class="tag">Security</span><span class="tag">Backups</span></div>
+        <div class="srv-price">From R950 <small>/ month</small></div>
+      </div>
+      <div class="srv-detail-card">
+        <span class="srv-icon">💼</span>
+        <div class="srv-d-title">BPO & Outsourced Operations</div>
+        <div class="srv-d-text">Dedicated virtual assistants, customer support agents, and back-office operations for businesses that need skilled capacity without full-time headcount.</div>
+        <div class="srv-tags" style="margin-bottom:1rem"><span class="tag">VA Services</span><span class="tag">Support</span><span class="tag">Data Entry</span></div>
+        <div class="srv-price">From R6,500 <small>/ month</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ BPO ══════════════════ -->
+<div id="page-bpo" class="page">
+  <div class="bpo-page">
+    <div class="bpo-hero">
+      <div>
+        <div class="sec-kicker">BPO &amp; Outsourcing</div>
+        <div class="sec-title">Your Team, Extended.</div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;margin:1rem 0 1.5rem">SparkePillay Collective provides skilled, Cape Town-based outsourced business support for companies locally and internationally. We handle the operational load so your core team can focus on what matters.</p>
+        <a href="#" class="btn-solid" onclick="showPage('contact',document.querySelector('.nav-tabs li:last-child a'));return false">Get a BPO Quote</a>
+      </div>
+      <div style="background:var(--ink3);border:1px solid var(--border2);padding:2rem">
+        <div class="sec-kicker" style="margin-bottom:1rem">Why Outsource to Us</div>
+        <div style="display:flex;flex-direction:column;gap:0.8rem">
+          <div style="display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--gold);margin-top:0.15rem">✓</span><span style="font-size:0.83rem;color:var(--muted);line-height:1.6">South African time zone — no awkward hours</span></div>
+          <div style="display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--gold);margin-top:0.15rem">✓</span><span style="font-size:0.83rem;color:var(--muted);line-height:1.6">English first-language team</span></div>
+          <div style="display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--gold);margin-top:0.15rem">✓</span><span style="font-size:0.83rem;color:var(--muted);line-height:1.6">Transparent pricing — no surprise costs</span></div>
+          <div style="display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--gold);margin-top:0.15rem">✓</span><span style="font-size:0.83rem;color:var(--muted);line-height:1.6">Month-to-month contracts — no lock-in</span></div>
+          <div style="display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--gold);margin-top:0.15rem">✓</span><span style="font-size:0.83rem;color:var(--muted);line-height:1.6">POPIA-compliant data handling</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bpo-grid">
+      <div class="bpo-card"><span class="bpo-icon">🧑‍💻</span><div class="bpo-title">Virtual Assistants</div><div class="bpo-text">Dedicated VAs for scheduling, inbox management, research, data capture, and general admin. Remote but fully integrated with your team.</div></div>
+      <div class="bpo-card"><span class="bpo-icon">📞</span><div class="bpo-title">Customer Support</div><div class="bpo-text">Email, live chat, and phone support handled by trained agents who represent your brand with professionalism and care.</div></div>
+      <div class="bpo-card"><span class="bpo-icon">📋</span><div class="bpo-title">Data Entry & Processing</div><div class="bpo-text">Accurate, fast data capture, spreadsheet management, CRM updates, and document processing at scale.</div></div>
+      <div class="bpo-card"><span class="bpo-icon">📣</span><div class="bpo-title">Social Media Management</div><div class="bpo-text">Content scheduling, community management, and reporting for businesses that need a consistent online presence without the overhead.</div></div>
+      <div class="bpo-card"><span class="bpo-icon">🔍</span><div class="bpo-title">Research & Lead Gen</div><div class="bpo-text">Market research, competitor analysis, prospect list building, and outreach support for sales and business development teams.</div></div>
+      <div class="bpo-card"><span class="bpo-icon">📧</span><div class="bpo-title">Email & Admin Operations</div><div class="bpo-text">Inbox triage, response templates, appointment coordination, and internal comms management for busy founders and executives.</div></div>
+    </div>
+
+    <div style="background:var(--ink2);border:1px solid var(--border2);padding:2.5rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem">
+      <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold)">R6,500</div><div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem">Starting from / month</div></div>
+      <div style="text-align:center;border-left:1px solid var(--border2);border-right:1px solid var(--border2);padding:0 1rem"><div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold)">48h</div><div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem">Typical onboarding time</div></div>
+      <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold)">0</div><div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem">Lock-in contracts</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PORTFOLIO ══════════════════ -->
+<div id="page-portfolio" class="page">
+  <div class="portfolio-page">
+    <div style="margin-bottom:2rem">
+      <div class="sec-kicker">Our Work</div>
+      <div class="sec-title">Selected Projects</div>
+    </div>
+    <div class="portfolio-filter">
+      <button class="pf-btn active" onclick="filterPortfolio('all',this)">All Work</button>
+      <button class="pf-btn" onclick="filterPortfolio('web',this)">Web Design</button>
+      <button class="pf-btn" onclick="filterPortfolio('brand',this)">Brand</button>
+      <button class="pf-btn" onclick="filterPortfolio('bpo',this)">BPO</button>
+      <button class="pf-btn" onclick="filterPortfolio('app',this)">Apps</button>
+    </div>
+    <div class="portfolio-full-grid" id="portfolio-grid">
+      <div class="port-card" data-cat="web"><div class="port-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=75" alt="" loading="lazy"><div class="port-cat">Web Design</div></div><div class="port-body"><div class="port-client">Hospitality · Cape Town</div><div class="port-name">Naledi's Kitchen</div><div class="port-desc">Full website redesign, online booking system integration, SEO setup. Bookings increased 60% within 30 days of launch.</div></div></div>
+      <div class="port-card" data-cat="brand"><div class="port-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=75" alt="" loading="lazy"><div class="port-cat">Brand + Web</div></div><div class="port-body"><div class="port-client">Logistics · Cape Town</div><div class="port-name">Cape Logistics Co.</div><div class="port-desc">Full rebrand from logo through to corporate website with live tracking portal and customer dashboard.</div></div></div>
+      <div class="port-card" data-cat="bpo"><div class="port-img"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&q=75" alt="" loading="lazy"><div class="port-cat">BPO</div></div><div class="port-body"><div class="port-client">SaaS · Cape Town</div><div class="port-name">BrightPath Solutions</div><div class="port-desc">End-to-end customer support outsourcing across email, chat and phone for a scaling SaaS startup.</div></div></div>
+      <div class="port-card" data-cat="web"><div class="port-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=75" alt="" loading="lazy"><div class="port-cat">Web Design</div></div><div class="port-body"><div class="port-client">Construction · Western Cape</div><div class="port-name">Steelframe Builders</div><div class="port-desc">Multi-page corporate website with project portfolio, quote request system, and Google Maps integration.</div></div></div>
+      <div class="port-card" data-cat="app"><div class="port-img"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=75" alt="" loading="lazy"><div class="port-cat">App Dev</div></div><div class="port-body"><div class="port-client">Retail · South Africa</div><div class="port-name">ShopTrack Dashboard</div><div class="port-desc">Custom inventory and sales tracking web app built for a regional retail chain with 4 locations.</div></div></div>
+      <div class="port-card" data-cat="brand"><div class="port-img"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=75" alt="" loading="lazy"><div class="port-cat">Brand Identity</div></div><div class="port-body"><div class="port-client">Wellness · Cape Town</div><div class="port-name">Thrive Studio</div><div class="port-desc">Complete brand identity for a Cape Town wellness studio — logo, colour system, typography, and social media templates.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ABOUT ══════════════════ -->
+<div id="page-about" class="page">
+  <div style="padding:4rem 3rem">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-bottom:3rem">
+      <div>
+        <div class="sec-kicker">Who We Are</div>
+        <div class="sec-title">A Small Team That Does Big Work.</div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-top:1rem">SparkePillay Collective is a Cape Town-based digital agency and BPO partner founded on one simple belief — that small businesses deserve the same quality of digital work that big ones get.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-top:1rem">We're a tight team of two founders who do the work ourselves. No subcontracting to anonymous freelancers. No account managers in the middle. When you work with us, you work with the people who are actually building your project.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-top:1rem">We're based in the Western Cape and work with clients across South Africa and internationally.</p>
+      </div>
+      <div style="background:var(--ink2);border:1px solid var(--border2);padding:2.5rem">
+        <div class="sec-kicker" style="margin-bottom:1.5rem">Our Values</div>
+        <div style="display:flex;flex-direction:column;gap:1.2rem">
+          <div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.3rem">Transparency first</div><div style="font-size:0.8rem;color:var(--muted);line-height:1.7">Fixed-price quotes. No surprise invoices. No scope creep without your sign-off.</div></div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.3rem">Quality over quantity</div><div style="font-size:0.8rem;color:var(--muted);line-height:1.7">We take on fewer clients so we can do better work for each one.</div></div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.3rem">Local pride</div><div style="font-size:0.8rem;color:var(--muted);line-height:1.7">Cape Town-built. South African at heart. We want to see local businesses thrive.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-av">AS</div>
+        <div class="team-name">Ayden Sparke</div>
+        <div class="team-role">Co-Founder &amp; Lead Strategist</div>
+        <div class="team-bio">Oversees client relationships, project strategy, and business direction. Passionate about helping Cape Town businesses unlock their digital potential and grow sustainably.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">CP</div>
+        <div class="team-name">Cohlan Pillay</div>
+        <div class="team-role">Co-Founder &amp; Dev Lead</div>
+        <div class="team-bio">Full-stack developer and head of all technical delivery. Brings precision, clean architecture, and performance-first thinking to every build.</div>
+      </div>
+      <div class="team-card" style="background:transparent;border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:200px">
+        <div style="font-size:2rem;margin-bottom:0.8rem;opacity:0.3">+</div>
+        <div class="team-name" style="opacity:0.5">Growing the Team</div>
+        <div class="team-bio" style="margin-top:0.5rem">We're building carefully. The right people, at the right time.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONTACT ══════════════════ -->
+<div id="page-contact" class="page">
+  <div class="contact-page">
+    <div class="contact-layout">
+      <div>
+        <div class="sec-kicker">Get In Touch</div>
+        <div class="sec-title" style="margin-bottom:1.5rem">Let's talk about your project.</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.85;margin-bottom:2.5rem">Whether you need a new website, a brand refresh, ongoing BPO support, or you're not sure yet — we're happy to have an honest conversation about what would actually help your business.</p>
+        <div class="contact-info-block"><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:sparkepillaycollective@gmail.com">sparkepillaycollective@gmail.com</a></div></div>
+        <div class="contact-info-block"><div class="ci-label">Phone</div><div class="ci-val"><a href="tel:+27606965805">+27 060 696 5805</a> (Ayden) &nbsp;·&nbsp; <a href="tel:+27658959462">+27 065 895 9462</a> (Cohlan)</div></div>
+        <div class="contact-info-block"><div class="ci-label">Location</div><div class="ci-val">Cape Town, Western Cape, South Africa</div></div>
+        <div class="contact-info-block"><div class="ci-label">Response Time</div><div class="ci-val">Within 24 business hours</div></div>
+        <div class="contact-info-block"><div class="ci-label">Social</div><div class="ci-val" style="display:flex;gap:1rem;flex-wrap:wrap"><a href="#" style="color:var(--gold);text-decoration:none;font-size:0.82rem">LinkedIn</a><a href="#" style="color:var(--gold);text-decoration:none;font-size:0.82rem">Instagram</a><a href="#" style="color:var(--gold);text-decoration:none;font-size:0.82rem">Facebook</a></div></div>
+      </div>
+      <div class="contact-form-wrap">
+        <div class="cf-title">Send Us a Message</div>
+        <div class="form-grid">
+          <div class="fg"><label class="fl">First Name</label><input type="text" class="fi" placeholder="Your first name"></div>
+          <div class="fg"><label class="fl">Last Name</label><input type="text" class="fi" placeholder="Your last name"></div>
+          <div class="fg full"><label class="fl">Email Address</label><input type="email" class="fi" placeholder="you@example.com"></div>
+          <div class="fg full"><label class="fl">Company / Business Name</label><input type="text" class="fi" placeholder="Optional"></div>
+          <div class="fg full"><label class="fl">Service You're Interested In</label>
+            <select class="fi">
+              <option value="" disabled selected>Select a service</option>
+              <option>Website Design &amp; Development</option>
+              <option>App Development</option>
+              <option>Brand &amp; Visual Identity</option>
+              <option>BPO / Outsourcing</option>
+              <option>Digital Marketing</option>
+              <option>Website Maintenance</option>
+              <option>Not sure yet — let's chat</option>
+            </select>
+          </div>
+          <div class="fg full"><label class="fl">Tell Us About Your Project</label><textarea class="fi" placeholder="What are you trying to achieve? Any timeline or budget in mind?"></textarea></div>
+        </div>
+        <button class="form-btn" onclick="submitForm()">Send Message &rarr;</button>
+        <div class="form-success" id="formSuccess">&#10003; Message received! We'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id, linkEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-tabs a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function filterPortfolio(cat, btn) {
+  document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+async function submitForm() {
+  const firstName = document.querySelector('input[placeholder="Your first name"]').value.trim();
+  const lastName  = document.querySelector('input[placeholder="Your last name"]').value.trim();
+  const email     = document.querySelector('input[placeholder="you@example.com"]').value.trim();
+  const message   = document.querySelector('textarea').value.trim();
+  if (!firstName || !email || !message) {
+    alert('Please fill in your first name, email address, and project details before sending.');
+    return;
+  }
+  const btn = document.querySelector('.form-btn');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  try {
+    const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: firstName + ' ' + lastName,
+        email,
+        message,
+        _subject: 'New enquiry from SparkePillay Collective website'
+      })
+    });
+    if (res.ok) {
+      document.getElementById('formSuccess').style.display = 'block';
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#6ecf8e';
+      btn.style.color = '#0C0F14';
+    } else {
+      throw new Error('Server error');
+    }
+  } catch (e) {
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+    alert('Something went wrong. Please email us directly at sparkepillaycollective@gmail.com');
+  }
+}
+</script>
+</body>
+</html>
